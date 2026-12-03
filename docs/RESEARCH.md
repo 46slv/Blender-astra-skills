@@ -1,6 +1,84 @@
-# Decisions and evidence — 2026-09-14
+# Decisions and evidence
 
-## Compounding asset and method knowledge
+## 2026-12-03 — Routing-first modeling knowledge, without Blender execution
+
+The requested deliverable was source-backed modeling knowledge and routing:
+code-mode-style authoring, Geometry Nodes-oriented methods, and the reasoning for
+different model families. Blender execution was explicitly outside this task.
+The existing Skill began by inspecting a runtime, which made research and script
+planning look dependent on a host. The entry now separates research, unexecuted
+code/graph design, read-only scene inspection and scene modification before that
+production loop.
+
+### Decisions
+
+- Route by intended use/view, future edits, deformation, repetition and preserved
+  relationships. Object families help find references but do not determine the
+  representation alone. Unfamiliar subjects lead to focused research.
+- Prefer GN for reusable relationships and controls; allow authored mesh/curve/
+  sculpt sources, modular kits and procedural wrappers. Python can author a GN
+  graph. A fully generated model or a new execution service is not the goal.
+- Keep a small root Skill and seven on-demand references: [router](../skills/blender/references/modeling_router.md),
+  [GN patterns](../skills/blender/references/geometry_nodes_patterns.md),
+  [built world](../skills/blender/references/modeling_built_world.md),
+  [nature](../skills/blender/references/modeling_nature.md),
+  [organic](../skills/blender/references/modeling_organic.md),
+  [code mode](../skills/blender/references/codemode.md), and
+  [method research](../skills/blender/references/research_methods.md).
+- Family guides retain source representation, GN responsibility, construction
+  reasoning, semantic controls, failure/switch conditions and proposed checks.
+  Asset-specific source and measured transfer still belong in knowledge cards.
+- Reuse existing runtime, authoring and asset helpers. This change adds no Python
+  program, native asset, package, server, global Skill registration or host setting.
+
+### Source and evidence scope
+
+Parallel research covered built environments/products, nature/organic/deformation,
+and code authoring/Agent Skill prior art. Primary sources included versioned
+Blender Manual/API text, Blender Studio, original procedural-modeling papers,
+maintainer documentation and original repositories. Each reference maps URLs and
+observed versions to supported claims. Source counts were not a completion gate.
+
+Direct opens of the Blender documentation failed in this research environment.
+Specific primary text was available through search extraction; those records say
+so and do not claim full-page access. Papers/maintainer pages that were opened are
+distinguished from extracted text. Videos were not watched; lecture titles do not
+support reconstructed recipes. Mutable `latest/current/main/dev` documents do not
+establish the user's runtime or latest stable release.
+
+Recipes are original design synthesis, not tested node graphs. In particular,
+instance spacing does not prove asset non-intersection, source topology does not
+prove deformation quality, and fixed seeds do not guarantee identity through
+arbitrary topology changes. GN can assist retopology; it is not categorically
+excluded from organic work. Exact sockets and performance remain target-specific.
+
+[PRIOR_ART.md](PRIOR_ART.md) now records NodeCue's archive and its narrow maintainer
+comparison, preserving the historical adoption reason without importing its full
+workflow. Code mode contributes API discovery, composed operations and compact
+results; Cloudflare's sandbox/performance properties are not Blender guarantees.
+No new third-party code was copied.
+
+### Verification of this documentation change
+
+The bundled Skill validator passed. Relative document links and Markdown fences
+were checked, and `git diff --check` found no whitespace errors. Two fresh
+consumers were given realistic briefs without expected routes: an approximately
+200-house moving-camera street with a close-up entrance, and an expressive
+character with editable hair, moving knit cloth and an unfamiliar accessory.
+Both stayed in design mode and selected useful source/GN/deformation boundaries.
+The first needed only the built-world and GN guides after the root Skill. The
+second used organic, router, GN and research references, leaving the unfamiliar
+geometry and unimplemented cloth-detail attachment explicit rather than claiming
+them solved. A separate fresh agent then answered a headphone-product brief as a
+normal task, without a review prompt or expected route. It separated authored
+surfaces, parametric holes/band, soft pads, close-up connectors and product variants,
+and kept unspecified dimensions and runtime behavior explicit. These checks cover
+routing behavior, not modeling quality or runtime APIs.
+
+Earlier production entries below retain their original evidence and scope. They
+do not qualify the new research recipes as executed.
+
+## 2026-09-14 — Compounding asset and method knowledge
 
 The native-only discovery decision below was sufficient for names and Asset Browser
 use, but could not find parts/relations or retain cross-asset methods without

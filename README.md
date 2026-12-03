@@ -1,10 +1,29 @@
 # Blender Astra Skill
 
-Astraが同じBlenderの状態を見ながら、操作・比較・修正を続けるための実用Skill。
-Blender 5.2.1で制作、画像比較、GN変更、保存後の再読込まで実行済みです。
+AstraがBlenderのモデリング方法を調べて選び、実制作では同じ状態を見ながら操作・比較・修正を続けるためのSkill。
+既存の制作機能はBlender 5.2.1で制作、画像比較、GN変更、保存後の再読込まで実行済みです。
 完成済みの固定Skillとはせず、実制作で役立った方法・知識・Assetを蓄積して育てます。
 
 **入口: [skills/blender/SKILL.md](skills/blender/SKILL.md)**
+
+## 調査とモデリング方法の選択
+
+調査・説明・未実行コードの作成は、Blenderを起動せず進められます。
+対象名だけでなく、接写か遠景か、後で何を変更するか、どう動くか、何を守るかから必要な参照へ進みます。
+
+| 必要な判断 | 参照 |
+|---|---|
+| 表現・作り方・分野を選ぶ | [Modeling router](skills/blender/references/modeling_router.md) |
+| GNの入力、field/domain、instance、配置、反復 | [Geometry Nodes patterns](skills/blender/references/geometry_nodes_patterns.md) |
+| 建築・街・家具・製品・配管・modular kit | [Built world](skills/blender/references/modeling_built_world.md) |
+| 地形・岩・木・草 | [Nature](skills/blender/references/modeling_nature.md) |
+| 人物・髪・毛皮・布 | [Organic](skills/blender/references/modeling_organic.md) |
+| bpy / BMesh / GN / operatorsの使い分け | [Code mode](skills/blender/references/codemode.md) |
+| 未知の対象を調査して判断を残す | [Method research](skills/blender/references/research_methods.md) |
+
+**2026-12-03追加分は一次資料に基づく設計案で、Blenderでの新たな動作検証はしていません。**
+各資料に出典、確認した機能、推論、適用条件、失敗時の切替、取得範囲を記載しています。
+以下の実制作画像・実測記録は既存機能の証拠であり、新しい全recipeの実行証拠ではありません。
 
 ![実際に制作した編集可能なランプ](artifacts/lamp.png)
 

@@ -75,6 +75,24 @@ https://github.com/nodecue/blender-node-skills
 
 A strong seed for Geometry Nodes knowledge, node/socket/version handling, and graph-oriented agent workflows.
 
+#### 2026-12-03 再確認 — 保守終了と採用範囲
+
+[元 README](https://github.com/nodecue/blender-node-skills) は保守終了を明記する。
+GitHub の archive 表示は 2026-10-01、README の表記は 2026-10-02。
+上の評価と本 repo に残る probe の実機知見は過去の採用理由として保持するが、
+今後の API 対応や workflow 全体の有効性を保証する資料にはしない。
+
+作者は 2026-10-01、Codex `gpt-5.6-sol` / Blender 5.2.2 / official Blender Lab MCP の
+50-check task を **各条件 1 run** で比較し、Skill なしと full Skill がともに 50/50、
+full Skill は処理時間と入力 token を増やしたと報告している。
+単一課題の作者報告なので、Skill 全般の効果や別モデル・別課題へ一般化しない。
+
+採用価値が残るのは、実行中 Blender を node/socket identity の正本にすること、
+必要時だけ参照すること、host 接続と Skill の知識を分けること。
+全 probe/verify 手順を常時実行するより、現在の不明点を解く部分だけ使う。
+[Skill 原文](https://github.com/nodecue/blender-node-skills/blob/main/skills/geometry-nodes/SKILL.md)
+と [code-mode 参照](../skills/blender/references/codemode.md) にその境界を残す。
+
 ### `Aztech-Lab/EZ_Blender`
 
 https://github.com/Aztech-Lab/EZ_Blender
@@ -92,6 +110,20 @@ Interesting for visual closed-loop iteration and critic-driven refinement.
 https://github.com/Top3d-ai/world-builder
 
 Interesting for autonomous environment/world construction and repeated scene refinement.
+
+## Adjacent prior art — Code mode（2026-12-03）
+
+[Cloudflare: Code Mode — give agents an entire API in 1,000 tokens](https://blog.cloudflare.com/code-mode-mcp/)
+（Matt Carey、2026-02-20）は、必要な API schema を検索し、複数 call をコードで合成し、
+次の判断に必要な結果だけ返す設計を説明する。
+
+この repo では、既存 bpy channel 上で API 選択と Python authoring を改善する参考にする。
+Python で GN graph を作り、編集可能な control を残す構成にも適用できる。
+新しい server、汎用 executor、大量の薄い tool を追加する理由にはしない。
+Cloudflare 固有の sandbox・権限・token 削減率は Blender の保証に転用しない。
+研究・未実行コード作成と scene 実行の routing は
+[codemode.md](../skills/blender/references/codemode.md)、実行結果と timeout の扱いは既存
+[runtime.md](../skills/blender/references/runtime.md) に分ける。今回、新たなコード流用はない。
 
 ## Questions worth researching
 
