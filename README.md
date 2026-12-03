@@ -6,6 +6,36 @@ AstraがBlenderのモデリング方法を調べて選び、実制作では同�
 
 **入口: [skills/blender/SKILL.md](skills/blender/SKILL.md)**
 
+## Blender Code Mode
+
+Skill名は **`blender-codemode`**。既存の制作機能と分野別ルーティングに、
+`davinci-codemode`と同じ「Pythonケース → 実測チェック → 成果物とJSON判定」を追加しました。
+既存パス `skills/blender` はそのまま利用できます。
+
+```python
+def run(bpy, scene, out, check):
+    # 対象を変更し、実際の値・評価後の形状をcheckで確認する。
+    # out配下に成果物を保存し、そのPathのリストを返す。
+    ...
+```
+
+既存セッションなら、ひとつの呼出しでケースを実行できます。
+
+```sh
+python skills/blender/scripts/run.py /task/case.py \
+  --session /task/live --expect-file /task/source.blend --out /task/runs/new-run
+```
+
+`result.json`にチェックの実値・期待値・判定、Blenderの版、ケースのハッシュ、
+成果物の絶対パス・サイズ・SHA-256を記録します。待機がタイムアウトした場合は
+`python skills/blender/scripts/run.py --result --out /task/runs/new-run`で同じ実行を確認します。
+自動再実行はしません。詳細は[一括実行の手順](skills/blender/references/batch_execution.md)。
+
+**2026-12-04の追加分はBlenderを起動せず制作しました。** 通常Pythonで8件の
+結果記録・対象照合・成果物検査・タイムアウト後の照会を確認しています。
+[GN寸法変更の例](skills/blender/examples/codemode_box.py)は構文確認までで、
+実際のノード評価・保存・見た目は未実機検証です。SkillのインストールとBlenderへの接続は別です。
+
 ## 調査とモデリング方法の選択
 
 調査・説明・未実行コードの作成は、Blenderを起動せず進められます。
@@ -50,7 +80,7 @@ AstraがBlenderのモデリング方法を調べて選び、実制作では同�
 この画像はLibraryからappendした別シーンです。ランプの独立コピー、関節変更、
 棚の寸法・段数変更、GN単体とMaterialの再利用、保存後の再読込を確認しました。
 Libraryは約615 KBで、元の制作シーンや外部ファイルに依存しません。
-Skillのglobal登録やBlender設定の永続保存は行っていません。
+このAsset制作ではBlender設定の永続保存は行っていません。
 
 ## 構造から探し、制作経験を残す
 

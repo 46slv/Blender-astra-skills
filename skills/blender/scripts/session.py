@@ -27,7 +27,7 @@ def read(path):
     return json.loads(Path(path).read_text(encoding='utf-8'))
 
 
-def submit(root, code, expected=None, timeout=30, op='exec'):
+def submit(root, code, expected=None, timeout=30, op='exec', request_id=None):
     """At most one outstanding command. Timeout means UNKNOWN, never resubmit."""
     root = Path(root).resolve()
     info = read(root / 'session.json')
@@ -38,7 +38,10 @@ def submit(root, code, expected=None, timeout=30, op='exec'):
     try:
         if list(root.glob('*.pending')) or list(root.glob('*.running')):
             raise RuntimeError('Outstanding command; retrieve its result before another edit.')
-        request_id = uuid.uuid4().hex
+        request_id = uuid.uuid4().hex if request_id is None else request_id
+        if (len(request_id) != 32 or any(c not in '0123456789abcdef' for c in request_id)
+                or any(root.glob(request_id + '.*'))):
+            raise ValueError('Use a fresh 32-character hexadecimal request ID.')
         req = {'id': request_id, 'session': info['session'], 'op': op, 'code': code,
                'expected_file': info['file'] if expected is None else str(Path(expected).resolve()) if expected else ''}
         atomic_json(root / (request_id + '.pending'), req)
