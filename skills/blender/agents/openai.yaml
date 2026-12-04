@@ -1,0 +1,4 @@
+interface:
+  display_name: "Blender Code Mode"
+  short_description: "Blenderの作り方を選び、Geometry Nodes設計と一括実行を支援"
+  default_prompt: "Use $blender-codemode to choose a modeling approach and prepare an editable Geometry Nodes model with measured checks."

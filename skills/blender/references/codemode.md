@@ -28,6 +28,8 @@ code mode は、必要な API を調べ、意味のある操作をコードで�
 実行経路がない場合も、調査やコード作成は進められる。未実行を実機確認済みと報告しない。
 scene 作業の接続、target identity、request/result、timeout の扱いは [runtime.md](runtime.md) を読む。
 この参照は新しい MCP server、bridge、port、executor を要求しない。
+ケースの一括実行・readback・成果物ハッシュ・JSON判定は [batch_execution.md](batch_execution.md)
+の `run(bpy, scene, out, check)` 契約を使う。既存 runtime を再利用し、実行と調査を混同しない。
 
 ## API を選ぶ
 
@@ -137,4 +139,4 @@ render-only や research-only に export、毎段階の全方向 render、benchm
 Blender 公式 API は検索経由で該当一次本文を確認したが、直接 page open は取得不能だった。
 `main` / `current` や 5.4 の記載から最新 stable version・対象 host 対応を推定しない。
 Cloudflare の sandbox、権限境界、token 削減率を Blender の実行保証へ転用しない。
-NodeCue の保守状況と限定的な比較結果は [PRIOR_ART.md](../../../docs/PRIOR_ART.md) を参照する。
+NodeCue の保守状況と限定的な比較結果は [元プロジェクトのprior art](https://github.com/46slv/Blender-astra-skills/blob/main/docs/PRIOR_ART.md) を参照する。

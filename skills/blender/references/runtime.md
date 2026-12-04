@@ -2,6 +2,10 @@
 
 Use a suitable existing bpy/MCP channel if one is available and the target identity is clear. A generic Python endpoint is trusted code execution, not a sandbox. Don't install a second bridge just for consistency.
 
+For a case with measured checks, artifact hashes and a JSON verdict, use
+[batch execution](batch_execution.md). Its `scripts/run.py` reuses the session
+below or an established in-process channel; it does not launch Blender itself.
+
 ## Local session fallback
 
 `scripts/session.py` runs on ordinary host Python (standard library only). `live.py`, `observe.py`, `gn.py` and `fit.py` run inside Blender; Blender supplies bpy, mathutils and NumPy. No package install, credential, network service or persistent Blender preference change is needed.

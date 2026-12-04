@@ -1,5 +1,53 @@
 # Decisions and evidence
 
+## 2026-12-04 — A measured code-mode case runner
+
+The user requested a Blender counterpart to their existing `davinci-codemode`.
+Its actual Skill and Python runner were read: a trusted `run(app, project, out,
+check)` case, measured readback, fresh output, artifact hashes and a JSON verdict.
+Blender execution remains outside this delivery's authorized scope. We implement
+the analogous contract as `run(bpy, scene, out, check)` and retain the existing
+modeling research routes rather than adding a parallel encyclopedia or MCP server.
+
+### Implementation decisions
+
+- Keep the existing project path `skills/blender`; expose its Skill name as
+  `blender-codemode`. The ChatGPT personal Skill is a distribution of this project
+  source, not an independently edited knowledge owner.
+- Add `scripts/run.py` for existing-session, in-process and explicit Blender CLI
+  use. The runner does not launch, kill, restart or attach to Blender processes.
+  It binds the expected file/optional active scene before executing case code.
+- Reuse `session.submit` and the existing main-thread queue. The only queue API
+  extension is an optional fresh request ID, which the runner records before
+  submission so a caller can recover the same receipt after losing its wait.
+- Keep worker-owned `result.json` separate from host-owned `dispatch.json`.
+  A timeout never replaces the worker's result. A completed case cannot hide a
+  subsequent transport failure. `--result` reads only; it never replays a case.
+- Preserve measured checks, source hash, version, elapsed time and nonempty owned
+  artifacts with SHA-256. At least one check is necessary for pass; catching a
+  failed check cannot turn the run into pass. This is a reporting contract for
+  trusted Python, not a sandbox, rollback layer or proof of visual quality.
+- Add `examples/codemode_box.py`: editable GN dimensions, fresh evaluated-mesh
+  measurements before/after a width edit, and candidate copy saving. It does not
+  reset existing scene content. Reuse `gn.py` rather than inventing another setter.
+
+### Verification and remaining scope
+
+`python -B experiments/check_codemode.py` runs 8 focused stdlib checks using fake
+bpy identity metadata and the actual file queue with a controlled consumer:
+measured result/hash; file/scene rejection before top-level case import; failed
+and swallowed checks; zero-check rejection; artifact boundary/reserved files;
+fresh-output preservation; timeout followed by the original result without replay;
+and transport error overriding case-level pass. All 8 passed. Skill frontmatter,
+Python syntax and portable local links also passed. No Blender was launched.
+
+The official CLI, save-copy and evaluated-mesh semantics are linked with their
+retrieval scope in [batch execution](../skills/blender/references/batch_execution.md).
+The new GN case, real Blender timer/process integration and target-version
+compatibility are unexecuted; existing historical Blender evidence below does not
+qualify them. The runner checks only what its cases actually measure.
+
+
 ## 2026-12-03 — Routing-first modeling knowledge, without Blender execution
 
 The requested deliverable was source-backed modeling knowledge and routing:
